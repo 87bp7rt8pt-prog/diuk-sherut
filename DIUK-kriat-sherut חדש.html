@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b7bb8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DIUK שירות" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>DIUK | הודעת שירות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1b7bb8;
+      --blue-dark: #156394;
+      --lime: #d4e114;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --line: #d5e0e8;
+      --text: #22272b;
+      --muted: #66737c;
+      --shadow: 0 8px 24px rgba(27, 123, 184, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Heebo", "Assistant", Arial, sans-serif;
+    }
+    body { padding-bottom: 28px; }
+    .brand {
+      background: var(--blue);
+      color: #fff;
+      padding: 14px 16px 12px;
+      border-bottom: 4px solid var(--lime);
+    }
+    .brand-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      border-bottom: 3px solid #fff;
+      padding-bottom: 2px;
+    }
+    .brand-copy { text-align: left; }
+    .brand-copy b { display: block; font-size: .95rem; }
+    .brand-copy span { font-size: .75rem; opacity: .9; }
+    .wrap { max-width: 640px; margin: 0 auto; padding: 16px 14px 8px; }
+    h1 { font-size: 1.35rem; margin: 4px 0 6px; }
+    .sub { color: var(--muted); font-size: .9rem; margin-bottom: 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost { background: #eef4f8; color: var(--blue-dark); }
+    .btn-lime { background: var(--lime); color: #1a2a12; }
+    .btn-lime:disabled, .btn-ghost:disabled { opacity: .45; cursor: not-allowed; }
+    input.missing, textarea.missing { border-color: #c2410c; background: #fff7ed; }
+    .need { color: #9a3412; font-size: .85rem; margin-top: 8px; min-height: 1.2em; }
+    .preview {
+      white-space: pre-wrap;
+      background: #0f1720;
+      color: #e8eef3;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: .92rem;
+      line-height: 1.55;
+      min-height: 160px;
+    }
+    .hint { font-size: .8rem; color: var(--muted); margin-top: 8px; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #123;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: .85rem;
+      display: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <div class="brand-inner">
+      <div class="logo">DIUK</div>
+      <div class="brand-copy">
+        <b>קריאת שירות</b>
+        <span>שירות שטח · פנימי</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>הודעה מרוכזת לוואטסאפ</h1>
+    <p class="sub">ממלאים פרטים במכשיר בלבד. בסוף נוצרת הודעה אחת להעתקה או לשליחה.</p>
+
+    <form class="card" id="ticketForm">
+      <div class="row">
+        <div>
+          <label for="customer">לקוח *</label>
+          <input id="customer" name="customer" required autocomplete="organization" />
+        </div>
+        <div>
+          <label for="plate">רישוי *</label>
+          <input id="plate" name="plate" required />
+        </div>
+      </div>
+      <label for="location">מיקום *</label>
+      <input id="location" name="location" required />
+      <div class="row">
+        <div>
+          <label for="contactName">איש קשר *</label>
+          <input id="contactName" name="contactName" required />
+        </div>
+        <div>
+          <label for="phone">פלאפון</label>
+          <input id="phone" name="phone" inputmode="tel" />
+        </div>
+      </div>
+      <label for="issue">תיאור התקלה *</label>
+      <textarea id="issue" name="issue" required></textarea>
+      <label for="urgency">דחיפות</label>
+      <select id="urgency" name="urgency">
+        <option value="רגילה" selected>רגילה</option>
+        <option value="דחופה">דחופה</option>
+        <option value="רכב מושבת">רכב מושבת</option>
+      </select>
+      <label for="note">הערה להודעה (אופציונלי)</label>
+      <input id="note" name="note" />
+      <div class="actions">
+        <button type="button" class="btn-ghost" id="geoBtn">מיקום נוכחי</button>
+        <button type="button" class="btn-ghost" id="clearBtn">ניקוי</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <label>תצוגה מקדימה</label>
+      <div class="preview" id="preview">ממלאים את השדות — ההודעה תופיע כאן.</div>
+      <p class="need" id="need"></p>
+      <p class="hint">שליחה רק אחרי מילוי שדות החובה. הטיוטה נשמרת במכשיר בלבד.</p>
+      <div class="actions">
+        <button type="button" class="btn-ghost" id="copyBtn">העתקת ההודעה</button>
+        <button type="button" class="btn-lime" id="waBtn">שליחה לוואטסאפ</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      var URGENCY_DEFAULT = "רגילה";
+      var STORE = "diuk_sherut_draft_v2";
+      var FIELDS = ["customer", "plate", "location", "contactName", "phone", "issue", "urgency", "note"];
+      var REQUIRED = [
+        ["customer", "לקוח"],
+        ["plate", "רישוי"],
+        ["location", "מיקום"],
+        ["contactName", "איש קשר"],
+        ["issue", "תיאור התקלה"]
+      ];
+
+      function $(id) { return document.getElementById(id); }
+      function clean(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+      function normalizePhone(v) {
+        var p = clean(v).replace(/[^\d+]/g, "");
+        if (p.indexOf("+972") === 0) p = "0" + p.slice(4);
+        if (p.indexOf("972") === 0 && p.length >= 11) p = "0" + p.slice(3);
+        return p;
+      }
+      function validPhone(v) { return /^05\d{8}$/.test(normalizePhone(v)); }
+      function pad(x) { return String(x).length < 2 ? "0" + x : String(x); }
+      function ticketId() {
+        var n = new Date();
+        return "ZF-" + String(n.getFullYear()).slice(2) + pad(n.getMonth() + 1) + pad(n.getDate()) + "-" + pad(n.getHours()) + pad(n.getMinutes());
+      }
+      function nowText() {
+        return new Date().toLocaleString("he-IL", { timeZone: "Asia/Jerusalem" });
+      }
+      function values() {
+        var o = {};
+        FIELDS.forEach(function (id) {
+          var el = $(id);
+          var raw = el ? el.value : "";
+          o[id] = id === "phone" ? normalizePhone(raw) : clean(raw);
+        });
+        if (o.plate) o.plate = o.plate.toUpperCase();
+        if (!o.urgency) o.urgency = URGENCY_DEFAULT;
+        return o;
+      }
+      function missingList(v) {
+        var miss = [];
+        REQUIRED.forEach(function (pair) {
+          if (!v[pair[0]]) miss.push(pair[1]);
+        });
+        return miss;
+      }
+      function complete(v) { return missingList(v).length === 0; }
+      function buildMessage(v) {
+        if (!complete(v)) return "ממלאים את השדות החובה — ההודעה תופיע כאן.";
+        var lines = [
+          "🔧 קריאת שירות — DIUK",
+          "מספר: " + ticketId(),
+          "זמן: " + nowText(),
+          "דחיפות: " + v.urgency,
+          "",
+          "👤 לקוח: " + v.customer,
+          "📍 מיקום: " + v.location,
+          "🚗 רישוי: " + v.plate,
+          "👨‍💼 איש קשר: " + v.contactName
+        ];
+        if (v.phone) lines.push("📱 פלאפון: " + v.phone);
+        lines.push("", "🛠️ תקלה:", v.issue);
+        if (v.note) lines.push("", "📝 הערה:", v.note);
+        return lines.join("\n");
+      }
+      function toast(msg) {
+        var el = $("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.style.display = "block";
+        setTimeout(function () { el.style.display = "none"; }, 1800);
+      }
+      function saveDraft(v) {
+        try { localStorage.setItem(STORE, JSON.stringify(v)); } catch (e) {}
+      }
+      function loadDraft() {
+        try {
+          var v = JSON.parse(localStorage.getItem(STORE) || "{}");
+          FIELDS.forEach(function (id) {
+            var el = $(id);
+            if (el && v[id]) el.value = v[id];
+          });
+        } catch (e) {}
+      }
+      function render() {
+        var v = values();
+        var miss = missingList(v);
+        $("preview").textContent = buildMessage(v);
+        $("need").textContent = miss.length ? ("חסר לפני שליחה: " + miss.join(" · ")) : "ההודעה מוכנה לשליחה.";
+        REQUIRED.forEach(function (pair) {
+          var el = $(pair[0]);
+          if (el) el.classList.toggle("missing", !v[pair[0]]);
+        });
+        saveDraft(v);
+      }
+
+      $("ticketForm").addEventListener("input", render);
+      $("ticketForm").addEventListener("change", render);
+      $("geoBtn").addEventListener("click", function () {
+        if (!navigator.geolocation) return toast("אין תמיכה במיקום");
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          $("location").value = pos.coords.latitude.toFixed(6) + ", " + pos.coords.longitude.toFixed(6) + " | https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+          render();
+        }, function () { toast("לא הצלחנו לקבל מיקום"); });
+      });
+      $("clearBtn").addEventListener("click", function () {
+        FIELDS.forEach(function (id) {
+          $(id).value = id === "urgency" ? URGENCY_DEFAULT : "";
+        });
+        render();
+      });
+      $("copyBtn").addEventListener("click", function () {
+        var v = values();
+        if (!complete(v)) {
+          $("ticketForm").reportValidity();
+          toast("יש למלא את כל שדות החובה");
+          return;
+        }
+        var msg = buildMessage(v);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            toast("ההודעה הועתקה");
+          }).catch(function () {
+            toast("ההעתקה נכשלה — סמנו ידנית מהתצוגה");
+          });
+        } else {
+          toast("ההעתקה נכשלה — סמנו ידנית מהתצוגה");
+        }
+      });
+      $("waBtn").addEventListener("click", function () {
+        var v = values();
+        if (!complete(v)) {
+          toast("חסר: " + missingList(v).join(" · "));
+          return;
+        }
+        var url = "https://api.whatsapp.com/send?text=" + encodeURIComponent(buildMessage(v));
+        var opened = window.open(url, "_blank");
+        if (!opened) window.location.href = url;
+      });
+
+      loadDraft();
+      render();
+    })();
+  </script>
+</body>
+</html>
